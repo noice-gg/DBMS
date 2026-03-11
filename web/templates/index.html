@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Space Mission Control System</title>
+    <meta name="description" content="Space Mission Database Management System — Mission Control Dashboard">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ═══════ STARFIELD BACKGROUND ═══════ -->
+<div class="stars"></div>
+<div class="stars stars--2"></div>
+<div class="stars stars--3"></div>
+
+<!-- ═══════ LOGIN SCREEN ═══════ -->
+<section id="login-screen" class="login-screen">
+    <div class="login-card glass">
+        <div class="login-logo">
+            <div class="orbit-ring">
+                <div class="planet"></div>
+                <div class="satellite"></div>
+            </div>
+        </div>
+        <h1 class="login-title">MISSION CONTROL</h1>
+        <p class="login-subtitle">Space Mission Database Management</p>
+
+        <div id="login-form-container">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="login-user" placeholder="Enter callsign..." autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-pass" placeholder="Enter access code..." autocomplete="current-password">
+            </div>
+            <button class="btn btn--primary btn--full" id="btn-login">
+                <span class="btn-icon">🔐</span> ACCESS SYSTEM
+            </button>
+            <p class="login-toggle">No account? <a href="#" id="show-signup">Create one</a></p>
+        </div>
+
+        <div id="signup-form-container" style="display:none">
+            <div class="form-group">
+                <label>New Username</label>
+                <input type="text" id="signup-user" placeholder="Choose callsign..." autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="signup-pass" placeholder="Choose access code..." autocomplete="new-password">
+            </div>
+            <button class="btn btn--accent btn--full" id="btn-signup">
+                <span class="btn-icon">🚀</span> REGISTER
+            </button>
+            <p class="login-toggle">Have an account? <a href="#" id="show-login">Sign in</a></p>
+        </div>
+
+        <div id="login-error" class="toast toast--error" style="display:none"></div>
+        <div id="login-success" class="toast toast--success" style="display:none"></div>
+    </div>
+</section>
+
+<!-- ═══════ MAIN APP ═══════ -->
+<section id="app-screen" style="display:none">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo-mini">
+                <div class="orbit-ring-sm">
+                    <div class="planet-sm"></div>
+                </div>
+            </div>
+            <h2 class="sidebar-title">MISSION<br>CONTROL</h2>
+        </div>
+
+        <ul class="sidebar-nav">
+            <li class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+            </li>
+            <li class="nav-item" data-page="missions">
+                <span class="nav-icon">🪐</span>
+                <span class="nav-label">Missions</span>
+            </li>
+            <li class="nav-item" data-page="vehicles">
+                <span class="nav-icon">🚀</span>
+                <span class="nav-label">Launch Vehicles</span>
+            </li>
+            <li class="nav-item" data-page="spacecraft">
+                <span class="nav-icon">🛰️</span>
+                <span class="nav-label">Spacecraft</span>
+            </li>
+            <li class="nav-item" data-page="telemetry">
+                <span class="nav-icon">📡</span>
+                <span class="nav-label">Telemetry</span>
+            </li>
+            <li class="nav-item" data-page="anomalies">
+                <span class="nav-icon">⚠️</span>
+                <span class="nav-label">Anomalies</span>
+            </li>
+            <li class="nav-item" data-page="failures">
+                <span class="nav-icon">🔧</span>
+                <span class="nav-label">Failures</span>
+            </li>
+            <li class="nav-item" data-page="engineers">
+                <span class="nav-icon">👨‍🚀</span>
+                <span class="nav-label">Engineers</span>
+            </li>
+            <li class="nav-item" data-page="reports">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Reports</span>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-badge">
+                <span class="user-icon">👤</span>
+                <span id="user-display" class="user-name">Commander</span>
+            </div>
+            <button class="btn btn--sm btn--outline" id="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- Top bar -->
+        <header class="topbar">
+            <h1 id="page-title" class="topbar-title">Dashboard</h1>
+            <div class="topbar-right">
+                <span class="system-status">
+                    <span class="status-dot status-dot--ok"></span>
+                    Systems Nominal
+                </span>
+            </div>
+        </header>
+
+        <!-- ── Dashboard ── -->
+        <div class="page active" id="page-dashboard">
+            <div class="stats-grid" id="stats-grid">
+                <!-- filled by JS -->
+            </div>
+            <div class="panel-row">
+                <div class="panel glass">
+                    <h3 class="panel-title">Recent Mission Launches</h3>
+                    <div id="recent-launches" class="panel-body">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+                <div class="panel glass">
+                    <h3 class="panel-title">Active Anomalies</h3>
+                    <div id="active-anomalies" class="panel-body">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Missions ── -->
+        <div class="page" id="page-missions">
+            <div class="crud-bar glass">
+                <h3>Add / Edit Mission</h3>
+                <div class="crud-fields">
+                    <input type="number" id="m-id" placeholder="Mission ID">
+                    <input type="text"   id="m-name" placeholder="Mission Name">
+                    <input type="text"   id="m-type" placeholder="Type (Exploration, Lunar...)">
+                    <select id="m-status">
+                        <option value="">Status...</option>
+                        <option value="Planned">Planned</option>
+                        <option value="Active">Active</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="crud-actions">
+                    <button class="btn btn--primary" onclick="crud.missions.insert()">Insert</button>
+                    <button class="btn btn--accent"  onclick="crud.missions.update()">Update</button>
+                    <button class="btn btn--danger"  onclick="crud.missions.remove()">Delete</button>
+                </div>
+            </div>
+            <div class="table-container glass">
+                <table class="data-table" id="table-missions">
+                    <thead>
+                        <tr><th>ID</th><th>Mission Name</th><th>Type</th><th>Status</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Launch Vehicles ── -->
+        <div class="page" id="page-vehicles">
+            <div class="crud-bar glass">
+                <h3>Add / Edit Launch Vehicle</h3>
+                <div class="crud-fields">
+                    <input type="number" id="v-id" placeholder="Vehicle ID">
+                    <input type="text"   id="v-name" placeholder="Vehicle Name">
+                    <input type="text"   id="v-man" placeholder="Manufacturer">
+                    <input type="number" id="v-thrust" placeholder="Thrust (kN)" step="0.1">
+                </div>
+                <div class="crud-actions">
+                    <button class="btn btn--primary" onclick="crud.vehicles.insert()">Insert</button>
+                    <button class="btn btn--accent"  onclick="crud.vehicles.update()">Update</button>
+                    <button class="btn btn--danger"  onclick="crud.vehicles.remove()">Delete</button>
+                </div>
+            </div>
+            <div class="table-container glass">
+                <table class="data-table" id="table-vehicles">
+                    <thead>
+                        <tr><th>ID</th><th>Vehicle Name</th><th>Manufacturer</th><th>Thrust (kN)</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Spacecraft ── -->
+        <div class="page" id="page-spacecraft">
+            <div class="crud-bar glass">
+                <h3>Add / Edit Spacecraft</h3>
+                <div class="crud-fields">
+                    <input type="number" id="sc-id" placeholder="Spacecraft ID">
+                    <input type="text"   id="sc-name" placeholder="Spacecraft Name">
+                    <input type="number" id="sc-mid" placeholder="Mission ID">
+                    <input type="number" id="sc-weight" placeholder="Weight (kg)" step="0.1">
+                </div>
+                <div class="crud-actions">
+                    <button class="btn btn--primary" onclick="crud.spacecraft.insert()">Insert</button>
+                    <button class="btn btn--accent"  onclick="crud.spacecraft.update()">Update</button>
+                    <button class="btn btn--danger"  onclick="crud.spacecraft.remove()">Delete</button>
+                </div>
+            </div>
+            <div class="table-container glass">
+                <table class="data-table" id="table-spacecraft">
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Mission ID</th><th>Weight (kg)</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Telemetry ── -->
+        <div class="page" id="page-telemetry">
+            <div class="section-header">
+                <h3>Live Telemetry Feed</h3>
+                <button class="btn btn--sm btn--primary" onclick="loadTelemetry()">⟳ Refresh</button>
+            </div>
+            <div class="table-container glass">
+                <table class="data-table" id="table-telemetry">
+                    <thead>
+                        <tr><th>ID</th><th>Sensor</th><th>Station</th><th>Time</th><th>Value</th><th>Safe Range</th><th>Status</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Anomalies ── -->
+        <div class="page" id="page-anomalies">
+            <div class="section-header">
+                <h3>Detected Anomalies</h3>
+                <button class="btn btn--sm btn--primary" onclick="loadAnomalies()">⟳ Refresh</button>
+            </div>
+            <div class="table-container glass">
+                <table class="data-table" id="table-anomalies">
+                    <thead>
+                        <tr><th>ID</th><th>Sensor</th><th>Value</th><th>Safe Range</th><th>Severity</th><th>Detected</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Failures ── -->
+        <div class="page" id="page-failures">
+            <div class="section-header">
+                <h3>Failure Reports</h3>
+                <button class="btn btn--sm btn--primary" onclick="loadFailures()">⟳ Refresh</button>
+            </div>
+            <div class="table-container glass">
+                <table class="data-table" id="table-failures">
+                    <thead>
+                        <tr><th>Failure ID</th><th>Anomaly</th><th>Root Cause</th><th>Impact</th><th>Severity</th><th>Resolution</th><th>Action</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Engineers ── -->
+        <div class="page" id="page-engineers">
+            <div class="crud-bar glass">
+                <h3>Add Engineer</h3>
+                <div class="crud-fields">
+                    <input type="number" id="e-id" placeholder="Engineer ID">
+                    <input type="text"   id="e-name" placeholder="Name">
+                    <input type="text"   id="e-spec" placeholder="Specialization">
+                </div>
+                <div class="crud-actions">
+                    <button class="btn btn--primary" onclick="crud.engineers.insert()">Insert</button>
+                    <button class="btn btn--danger"  onclick="crud.engineers.remove()">Delete</button>
+                </div>
+            </div>
+            <div class="table-container glass">
+                <table class="data-table" id="table-engineers">
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Specialization</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Reports ── -->
+        <div class="page" id="page-reports">
+            <div class="report-tabs">
+                <button class="btn btn--primary report-tab active" data-report="ms">Mission ↔ Spacecraft</button>
+                <button class="btn btn--outline report-tab" data-report="ml">Mission Launches</button>
+                <button class="btn btn--outline report-tab" data-report="orbits">Orbits</button>
+                <button class="btn btn--outline report-tab" data-report="payloads">Payloads</button>
+                <button class="btn btn--outline report-tab" data-report="maintenance">Maintenance Logs</button>
+                <button class="btn btn--outline report-tab" data-report="stations">Ground Stations</button>
+            </div>
+            <div class="table-container glass">
+                <table class="data-table" id="table-reports">
+                    <thead><tr></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+</section>
+
+<!-- ═══════ TOAST CONTAINER ═══════ -->
+<div id="toast-container"></div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
